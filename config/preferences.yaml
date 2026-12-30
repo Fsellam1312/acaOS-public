@@ -1,7 +1,7 @@
-timezone: "Europe/Paris"
-country: "France"
+timezone: "UTC"
+country: ""
 date_format: YYYY-MM-DD
-language: "fr"
+language: "en"
 difficulty: 2
 autonomy: 1
 agent: claude-code

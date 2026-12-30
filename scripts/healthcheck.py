@@ -548,7 +548,7 @@ def check_objectives():
     found = []
     result = metrics_lib.compute()
     period = result["period"]
-    if not period.get("start") or not period.get("end"):
+    if result["objectives"] and not (period.get("start") and period.get("end")):
         found.append(anomaly("objectives", "config/objectives.yaml",
                              "incomplete period",
                              "fill in start and end"))

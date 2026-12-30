@@ -75,9 +75,6 @@
 
 schema: 3
 
-period:
-  name: "Q4 2026 - 90 days"
-  start: "2026-09-10"
-  end: "2026-12-09"
+period: {}
 
 objectives: []
