@@ -137,6 +137,8 @@ if ((Node-Ok) -and (Ask "Install the cockpit's packages (npm ci)?")) {
 # 6. Playwright -----------------------------------------------------------
 Say "6/8 Playwright's browser (scripts that read the web)"
 if ($Py -and (Ask 'Download Chromium for Playwright?')) {
+    # Never let Playwright delete the browsers other projects installed.
+    $env:PLAYWRIGHT_SKIP_BROWSER_GC = '1'
     if (Run $Py @('-m', 'playwright', 'install', 'chromium')) { Ok 'Chromium ready' } else { Fail 'Playwright browser not installed' }
 }
 

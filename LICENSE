@@ -1,22 +1,78 @@
-MIT License
+LICENCE D'UTILISATION acaOS / acaOS END USER LICENSE
+Copyright (c) 2026 acaFly. Tous droits réservés / All rights reserved.
 
-Copyright (c) 2026 acaFly - acaOS
-Portions Copyright (c) AI OS (Local Edition) - Thomas Berton
+La version française fait foi. / The French version prevails.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+----------------------------------------------------------------------
+FRANÇAIS
+----------------------------------------------------------------------
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Ce que tu peux faire
+   Installer et utiliser acaOS gratuitement, pour ton usage personnel ou
+   professionnel, sur tes propres appareils. Tu peux adapter ta copie
+   installée (réglages, espaces, notes, skills) pour ton propre usage.
+   Ce que tu crées avec acaOS t'appartient.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Ce qui est interdit sans l'accord écrit d'acaFly
+   - copier, republier, redistribuer, vendre, louer ou sous-licencier
+     acaOS, en tout ou partie, modifié ou non ;
+   - copier ou réutiliser son code source, ses scripts, ses textes
+     (instructions, règles, skills) ou son interface dans un autre projet ;
+   - publier une version dérivée ou un produit concurrent tiré de ce code ;
+   - décompiler ou désassembler acaOS, ou en extraire le code pour l'un de
+     ces usages, sauf dans les cas que la loi autorise malgré toute clause
+     contraire ;
+   - retirer les mentions de droits d'auteur ou de licence.
+   Pouvoir lire un fichier d'acaOS ne donne aucun droit de le réutiliser.
+   Tu peux partager le lien de téléchargement officiel.
+
+3. Marques
+   Les noms et logos acaOS et acaFly ne sont pas concédés par cette licence.
+
+4. Composants tiers
+   acaOS contient des composants d'autres auteurs, qui restent soumis à
+   leurs propres licences : voir THIRD-PARTY-NOTICES.txt. Rien dans la
+   présente licence ne limite les droits que ces licences accordent.
+
+5. Fin de la licence
+   Elle prend fin si tu ne la respectes pas. Tu dois alors cesser
+   d'utiliser acaOS et supprimer tes copies ; tes données restent à toi.
+
+6. Garantie et responsabilité
+   acaOS est fourni « en l'état », sans garantie d'aucune sorte. Dans les
+   limites permises par la loi, acaFly n'est pas responsable des dommages
+   liés à son utilisation, y compris aux actions de l'agent IA que tu y
+   connectes. Tes droits légaux de consommateur ne sont pas affectés.
+
+----------------------------------------------------------------------
+ENGLISH
+----------------------------------------------------------------------
+
+1. You may install and use acaOS free of charge, for personal or
+   professional use, on your own devices, and adapt your installed copy
+   (settings, spaces, notes, skills) for your own use. What you create with
+   acaOS is yours.
+
+2. Without acaFly's written permission you may not: copy, republish,
+   redistribute, sell, rent or sublicense acaOS, in whole or in part,
+   modified or not; copy or reuse its source code, scripts, texts
+   (instructions, rules, skills) or interface in another project; publish a
+   derived version or a competing product made from this code; decompile or
+   disassemble acaOS, or extract its code for any of these purposes, except
+   where the law allows it despite any clause to the contrary; remove
+   copyright or license notices. Being able to read a file of acaOS gives no
+   right to reuse it. You may share the official download link.
+
+3. The names and logos acaOS and acaFly are not licensed here.
+
+4. Third-party components remain under their own licenses, listed in
+   THIRD-PARTY-NOTICES.txt. Nothing here limits the rights those licenses
+   grant.
+
+5. This license ends if you breach it. You must then stop using acaOS and
+   delete your copies; your data remains yours.
+
+6. acaOS is provided "as is", without warranty of any kind. To the extent
+   permitted by law, acaFly is not liable for damages arising from its use,
+   including actions of the AI agent you connect to it. Your statutory
+   consumer rights are not affected.

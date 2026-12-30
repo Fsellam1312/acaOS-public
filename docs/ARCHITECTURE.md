@@ -59,7 +59,7 @@ That is why a multi-step pipeline produces consistent results instead of probabi
 ai-os/
 ├── CLAUDE.md              # KERNEL: system instructions
 ├── README.md             # Public quickstart
-├── LICENSE               # MIT
+├── LICENSE               # End user license (all rights reserved)
 ├── plugin.json           # Plugin manifest for distribution
 ├── .env.example          # Optional API key template (core needs none)
 ├── .gitignore

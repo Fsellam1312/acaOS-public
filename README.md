@@ -37,14 +37,7 @@ No technical skill required. If you can install software and copy-paste, you can
 
 **A coding agent**, on your own subscription: Claude Code, Codex, Cursor,
 Zcode or any agent that works on a folder ([which agents, what each can do](docs/COMPATIBILITY.md)).
-Everything else, the installer sets up for you, asking before each step:
-
-| Installed for you | What it is for |
-|---|---|
-| **Python 3.9+** and its packages | Runs the internal scripts |
-| **Node 22+** and the cockpit's packages | The cockpit, your daily interface, and its chat with your agent |
-| **Playwright's Chromium** | Scripts that read the web when there is no API |
-| **VS Code, Obsidian** (optional) | An editor to open the folder, a reader for your knowledge vault |
+The Windows installer brings everything else.
 
 > [!WARNING]
 > **Safety depends on your agent.** With Claude Code, hooks and permission
@@ -63,52 +56,15 @@ Everything else, the installer sets up for you, asking before each step:
 
 ## Step-by-step installation
 
-### Step 1: Get the folder
+### Windows
 
-Two options; pick the simplest for you:
+1. Download `acaOS-Setup.exe` from the
+   [latest release](https://github.com/Fsellam1312/acaOS-public/releases/latest).
+2. Run it: it installs the app with its own Python and Node, for your account only.
+3. Open **acaOS** from the Start menu and say `hello baby` in the chat.
 
-- **Easiest:** on the project's GitHub page, click the green **`Code`** button, then **`Download ZIP`**. Unzip the file somewhere easy to find (for example in `Documents`).
-- **If you use git:** clone the repository.
-
-```bash
-git clone https://github.com/Fsellam1312/acaOS-public.git acaOS
-```
-
-### Step 2: Run the installer
-
-Open a terminal **inside the folder**, then:
-
-| Your computer | Type |
-|---|---|
-| **Windows** | `powershell -ExecutionPolicy Bypass -File install.ps1` |
-| **macOS, Linux** | `bash install.sh` |
-
-Each step says what it will do and waits for your yes. Nothing is scheduled
-and nothing is sent. At the end it checks the whole OS and tells you which
-coding agents it found. Run it again any time: what is already there is kept.
-
-### Step 3: Open the folder in your agent, and say hello
-
-Open the acaOS folder in your coding agent (File > Open Folder, or start its
-command line inside the folder), then say:
-
-```
-hello baby
-```
-
-The OS introduces itself and sets itself up around your goals. Claude Code
-reads `CLAUDE.md` by itself; most other agents read `AGENTS.md` by themselves.
-If yours does not, tell it once: "read AGENTS.md and follow it".
-
-### Step 4: Open the interface (Electron)
-
-On Windows, double-click `desktop/acaOS.cmd`. On any system:
-
-```bash
-cd desktop
-npm install   # the first time only
-npm start
-```
+The first launch downloads Claude Code from its official source and asks you to
+sign in to Claude.
 
 ---
 
@@ -312,4 +268,6 @@ acaos/
 
 ## License
 
-MIT license: free to use, modify and distribute. See [LICENSE](LICENSE).
+Free to install and use. Copying, republishing or reusing the code is not
+allowed: see [LICENSE](LICENSE). Third-party parts keep their own licenses:
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

@@ -31,10 +31,8 @@ You need three things:
 
 ## 2. Get the project
 
-Download or clone this folder anywhere on your machine, for example `Documents/ai-os`.
-
-- **Download ZIP** (easiest for beginners): unzip it somewhere you can find it.
-- **Or git clone** if you use git.
+Install acaOS with `acaOS-Setup.exe` (Windows). The folder is the one you chose
+during setup.
 
 Then **open that folder in VS Code** (`File > Open Folder`).
 

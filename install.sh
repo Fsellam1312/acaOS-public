@@ -162,6 +162,8 @@ fi
 # 6. Playwright -----------------------------------------------------------
 say "6/8 Playwright's browser (scripts that read the web)"
 if [ -n "$PY" ] && ask "Download Chromium for Playwright?"; then
+  # Never let Playwright delete the browsers other projects installed.
+  export PLAYWRIGHT_SKIP_BROWSER_GC=1
   run "$PY" -m playwright install chromium && ok "Chromium ready" || fail "Playwright browser not installed"
 fi
 

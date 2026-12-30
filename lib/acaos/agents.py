@@ -185,7 +185,7 @@ def headless(name, prompt):
 NODE_MIN = 22
 NODE_NEEDED = "Node.js {} or newer is needed (https://nodejs.org)".format(NODE_MIN)
 # ZIP-2, C(a): the code when the ZIP's own adapter is missing (chat.js words it).
-ADAPTER_MISSING = "the chat component is missing from this folder: extract the ZIP again"
+ADAPTER_MISSING = "the chat component is missing from this folder: run acaOS-Setup.exe again"
 
 
 def acp_command(agent):

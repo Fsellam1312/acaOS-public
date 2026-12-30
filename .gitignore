@@ -1,4 +1,4 @@
-# acaOS, local edition - community template
+# acaOS, local edition
 
 # --- Secrets: never in a commit ---------------------------------------------
 .env
