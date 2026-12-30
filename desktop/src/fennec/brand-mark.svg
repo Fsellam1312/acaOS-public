@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="brand-title">
+  <title id="brand-title">acaOS</title>
+  
+  <defs>
+    <symbol id="mark16" viewBox="0 0 32 32"><path fill="currentColor" d="M9 4H12V15L16 12L20 15V4H22C26 4 28 8 28 13V20C28 25 24 28 19 28H11C6 28 3 24 3 19V12C3 7 5 4 9 4Z"/></symbol>
+    <symbol id="mark24" viewBox="0 0 32 32"><path fill="currentColor" d="M10 3H13V14L16 11L19 14V3H22C26 3 29 7 29 12V20C29 25 25 29 20 29H11C6 29 3 25 3 20V12C3 7 6 3 10 3Z"/></symbol>
+    <symbol id="mark32" viewBox="0 0 32 32"><path fill="currentColor" d="M11 3H13V13L16 10L19 13V3H22C26 3 29 7 29 12V20C29 25 25 29 20 29H11C6 29 3 25 3 20V12C3 7 6 3 11 3Z"/></symbol>
+    <symbol id="word-a" viewBox="0 0 14 16"><path fill="currentColor" fill-rule="evenodd" d="M7 3C3 3 1 5.4 1 9.5S3 16 7 16C8.8 16 10 15.4 11 14.2V16H13V4H10.8V5C9.8 3.7 8.7 3 7 3ZM7 5.3C9.5 5.3 10.8 6.9 10.8 9.5S9.5 13.7 7 13.7S3.3 12.1 3.3 9.5S4.5 5.3 7 5.3Z"/></symbol>
+  </defs>
+  <use href="#mark32"/>
+</svg>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src file:" />
+  <meta name="color-scheme" content="dark" />
+  <title>acaOS · Cockpit</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="appearance.css" />
+  <link rel="stylesheet" id="infini-stylesheet" href="styles-infini.css" />
+  <link rel="stylesheet" href="chat.css" />
+</head>
+<body data-currentIdentity="freelance" data-design="infini" data-surface="chat">
+  <div id="infinity-scene" aria-hidden="true"><canvas></canvas><div class="scene-shade"></div></div>
+  <a class="skip-link" href="#main" data-i18n="html.skip">Skip to content</a>
+  <header id="bar">
+    <button type="button" class="brand" id="menu-toggle" aria-expanded="false" aria-controls="drawer" data-i18n-aria="html.brandAria" aria-label="acaOS, open the menu"><svg class="aca-logo" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.2" fill="var(--logo-ring-fill)" stroke="var(--logo-ring)" stroke-width="2.2"/><path d="M16 3.6 L7.2 27.2 M16 3.6 L24.8 27.2" fill="none" stroke="var(--logo-a)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.4 19.6 H23.6" stroke="var(--logo-a)" stroke-width="2.6" stroke-linecap="round"/></svg><span>aca<span class="brand-os">OS</span><small data-i18n="html.brandTag">PERSONAL SPACE</small></span></button>
+    <div class="workspaces" role="group" aria-label="Workspaces" data-i18n-aria="html.workspacesAria">
+      <button class="ws is-active" data-id="freelance" aria-pressed="true" title="Work space · Ctrl+1" data-i18n-title="html.workTitle"><span class="workspace-dot"></span><span data-i18n="html.work">Work</span> <span class="workspace-detail" data-i18n="html.workDetail">/ professional</span></button>
+    </div>
+    <div class="bar-actions">
+      <button type="button" class="shell-button infini-control" id="menu-launch" data-home><span data-i18n="html.menu">Menu</span> <kbd data-i18n="html.esc">Esc</kbd></button>
+      <button type="button" class="shell-button infini-control" id="motion-toggle" aria-pressed="true" data-i18n="html.motion">Animation on</button>
+      <button class="search-launch" id="search-launch"><span aria-hidden="true">⌕</span><span data-i18n="html.search">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-button" id="refresh" aria-label="Refresh data" title="Refresh · F5" data-i18n-aria="html.refreshAria" data-i18n-title="html.refreshTitle">↻</button>
+    </div>
+  </header>
+  <main id="console-home" tabindex="-1" aria-label="Home menu" data-i18n-aria="html.homeAria" hidden>
+    <div class="console-layout">
+      <div class="console-column">
+        <div class="console-intro"><span class="eyebrow" id="home-identity">Work / professional</span><h1 data-i18n="html.homeTitle">Finding the thread.</h1></div>
+        <nav class="console-menu" aria-label="Choose a space" data-i18n-aria="html.menuAria">
+          <span class="console-beam" aria-hidden="true"></span>
+          <button type="button" class="console-choice" data-chat-show data-section="chat">
+            <span class="console-cursor" aria-hidden="true"></span>
+            <span class="console-glyph" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M1 2h14v9H7l-4 3v-3H1zM3 4v5h10V4z"/></svg></span>
+            <span class="console-text" data-i18n="view.chat">Chat<small data-i18n="html.sub.chat">Talk to your agent</small></span>
+            <span class="console-count"></span>
+          </button>
+          <button type="button" class="console-choice is-selected" data-resume data-section="resume">
+            <span class="console-cursor" aria-hidden="true"></span>
+            <span class="console-glyph" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M1 1h4v2H3v10h2v2H1zM11 1h4v14h-4v-2h2V3h-2zM6 4h2v8H6zM8 6h2v4H8zM10 7h1v2h-1z"/></svg></span>
+            <span class="console-text" data-i18n="html.resume">Resume<small id="resume-context">Overview</small></span>
+            <span class="console-count" data-count="resume"></span>
+          </button>
+          <button type="button" class="console-choice" data-view="objectives" data-section="objectives">
+            <span class="console-cursor" aria-hidden="true"></span>
+            <span class="console-glyph" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h2v14H3zM5 2h8v2H5zM5 4h6v2H5zM5 6h8v2H5z"/></svg></span>
+            <span class="console-text" data-i18n="view.objectives">Objectives<small data-i18n="html.sub.objectives">Direction and next actions</small></span>
+            <span class="console-count" data-count="objectives"></span>
+          </button>
+          <button type="button" class="console-choice" data-view="vault" data-section="vault">
+            <span class="console-cursor" aria-hidden="true"></span>
+            <span class="console-glyph" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M3 2h10v3H3zM2 6h12v3H2zM4 10h8v3H4z"/></svg></span>
+            <span class="console-text" data-i18n="view.vault">acaBrain<small data-i18n="html.sub.vault">Notes and resources</small></span>
+            <span class="console-count" data-count="vault"></span>
+          </button>
+          <button type="button" class="console-choice" data-view="journal" data-section="journal">
+            <span class="console-cursor" aria-hidden="true"></span>
+            <span class="console-glyph" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M2 2h12v1H2zM2 13h12v1H2zM2 2h1v12H2zM13 2h1v12h-1zM4 6h2v2H4zM7 6h2v2H7zM10 6h2v2h-2zM4 9h2v2H4zM7 9h2v2H7z"/></svg></span>
+            <span class="console-text" data-i18n="view.journal">Journal<small data-i18n="html.sub.journal">Traces of your sessions</small></span>
+            <span class="console-count" data-count="journal"></span>
+          </button>
+          <button type="button" class="console-choice" data-view="notes" data-section="notes">
+            <span class="console-cursor" aria-hidden="true"></span>
+            <span class="console-glyph" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M2 1h9v2H4v10h8V7h2v8H2zM12 1h3v1h-3zM13 2h2v2h-2zM11 4h2v2h-2zM9 6h2v2H9zM7 8h2v2H7zM5 10h2v2H5z"/></svg></span>
+            <span class="console-text" data-i18n="view.notes">Notes<small data-i18n="html.sub.notes">What you keep at hand</small></span>
+            <span class="console-count" data-count="notes"></span>
+          </button>
+          <button type="button" class="console-choice" data-view="tools" data-section="tools">
+            <span class="console-cursor" aria-hidden="true"></span>
+            <span class="console-glyph" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M2 2h4v2H4v8h2v2H2zM10 2h4v12h-4v-2h2V4h-2zM9 4h2l-3 8H6z"/></svg></span>
+            <span class="console-text" data-i18n="view.tools">Toolbox<small data-i18n="html.sub.tools">Find a capability</small></span>
+            <span class="console-count" data-count="tools"></span>
+          </button>
+          <button type="button" class="console-choice" data-view="audits" data-section="audits">
+            <span class="console-cursor" aria-hidden="true"></span>
+            <span class="console-glyph" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M1 13h14v2H1zM2 9h3v4H2zM6 6h3v7H6zM10 3h3v10h-3zM11 1h3v1h-3z"/></svg></span>
+            <span class="console-text" data-i18n="view.audits">Continuous improvement<small data-i18n="html.sub.audits">OS audits and fixes</small></span>
+            <span class="console-count" data-count="audits"></span>
+          </button>
+        </nav>
+        <p class="console-hint" data-i18n-html="html.hint"><kbd>↑ ↓</kbd> choose <span>·</span> <kbd>Enter</kbd> open <span>·</span> <kbd>Ctrl K</kbd> search</p>
+        <div id="home-read-error" hidden><p data-i18n="html.readError">Data reading unavailable.</p><button class="text-button" data-retry data-i18n="error.retry">Retry</button></div>
+      </div>
+      <!-- Recognition pane. It repeats what the section already says, so
+           aria-hidden keeps it away from the screen reader, where it would
+           repeat the button label on every arrow key. The counters, on the
+           other hand, stay in the accessible name of each menu entry. -->
+      <aside class="console-preview" id="console-preview" aria-hidden="true"></aside>
+    </div>
+  </main>
+  <main id="chat" tabindex="-1" aria-label="Chat" data-i18n-aria="chat.aria" hidden>
+    <header class="chat-head"><h1 id="chat-title" class="chat-title">New chat</h1></header>
+    <div id="chat-log" class="chat-log"></div>
+    <div class="composer-wrap">
+      <div class="composer">
+        <label class="sr-only" for="chat-input" data-i18n="chat.inputLabel">Your message</label>
+        <textarea id="chat-input" rows="1" placeholder="Talk to acaOS…" data-i18n-placeholder="chat.placeholder"></textarea>
+        <div class="composer-foot">
+          <label class="sr-only" for="chat-agent" data-i18n="chat.agent">Agent</label>
+          <select id="chat-agent" class="agent-picker"></select>
+          <span class="composer-actions">
+            <button type="button" id="chat-stop" class="chat-stop" hidden aria-label="Stop" data-i18n-aria="chat.stopAria"><span aria-hidden="true">■</span></button>
+            <button type="button" id="chat-send" class="chat-send" aria-label="Send" data-i18n-aria="chat.sendAria"><span aria-hidden="true">↑</span></button>
+          </span>
+        </div>
+      </div>
+      <p class="composer-note" data-i18n="chat.note">Your agent works in this folder. Every chat can be undone.</p>
+    </div>
+  </main>
+  <aside id="drawer" class="drawer" hidden></aside>
+  <aside id="tour" class="tour" role="dialog" aria-modal="false" aria-labelledby="tour-title" hidden></aside>
+  <div id="drawer-backdrop" hidden></div>
+  <div id="shell">
+    <nav id="rail" aria-label="Main navigation" data-i18n-aria="html.railAria">
+      <span id="rail-beam" class="infini-control" aria-hidden="true"></span>
+      <div class="rail-label" data-i18n="html.railPiloting">COCKPIT</div>
+      <button type="button" class="shell-button infini-control" id="navigation-back" data-i18n="html.back">← Back</button>
+      <button type="button" class="tile tile-chat" data-chat-show><span class="nav-icon" aria-hidden="true">◌</span><span data-i18n="view.chat">Chat</span></button>
+      <button class="tile is-active" data-currentView="cockpit" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span><span data-i18n="view.cockpit">Overview</span><kbd>1</kbd></button>
+      <button class="tile" data-currentView="objectives"><span class="nav-icon" aria-hidden="true">⚑</span><span data-i18n="view.objectives">Objectives</span><kbd>2</kbd></button>
+      <div class="rail-label rail-label-second" data-i18n="html.railLibrary">LIBRARY</div>
+      <button class="tile" data-currentView="vault"><span class="nav-icon" aria-hidden="true">▧</span><span data-i18n="view.vault">acaBrain</span><kbd>4</kbd></button>
+      <button class="tile" data-currentView="journal"><span class="nav-icon" aria-hidden="true">▥</span><span data-i18n="view.journal">Journal</span><kbd>5</kbd></button>
+      <button class="tile" data-currentView="notes"><span class="nav-icon" aria-hidden="true">✎</span><span data-i18n="view.notes">Notes</span><kbd>6</kbd></button>
+      <button class="tile" data-currentView="tools"><span class="nav-icon" aria-hidden="true">⌘</span><span data-i18n="view.tools">Toolbox</span><kbd>7</kbd></button>
+      <div class="rail-label rail-label-second" data-i18n="html.railSystem">SYSTEM</div>
+      <button class="tile" data-currentView="audits"><span class="nav-icon" aria-hidden="true">▲</span><span data-i18n="html.auditsTile">OS audits</span><kbd>8</kbd></button>
+      <div class="rail-gap"></div>
+      <div class="rail-note"><span class="pixel-spark" aria-hidden="true">✦</span><p data-i18n-html="html.railNote">One step at a time.<br><strong>Concrete, every day.</strong></p></div>
+      <button class="shortcut-button" id="shortcuts-launch"><span data-i18n="html.shortcuts">Keyboard shortcuts</span><kbd>?</kbd></button>
+      <div class="rail-foot"><span class="status-dot"></span> <span data-i18n="html.localSpace">Local space</span> <span id="railfoot"></span></div>
+    </nav>
+    <main id="main" tabindex="-1" aria-label="Main content" aria-busy="true" data-i18n-aria="html.mainAria"><div class="loading-state"><span class="pixel-loader" aria-hidden="true"></span><h1 data-i18n="html.opening">Opening your space</h1><p data-i18n="html.reading">Reading your objectives and activity…</p></div></main>
+  </div>
+  <footer id="statusbar"><span><span class="status-dot"></span><span id="status-text" role="status" data-i18n="html.loading">Loading…</span></span><span id="context-label" data-i18n="html.contextHome">Work / Home menu</span><span><kbd>Alt 1–8</kbd> <span data-i18n="html.navigate">navigate</span> <span class="footer-divider">/</span> <time id="clock"></time></span></footer>
+  <dialog id="command-dialog" aria-labelledby="command-title">
+    <div class="command-heading"><h2 id="command-title" data-i18n="html.commandTitle">Go somewhere</h2><button class="icon-button" data-close-dialog aria-label="Close search" data-i18n-aria="html.commandClose">×</button></div>
+    <label class="sr-only" for="command-input" data-i18n="html.commandLabel">Search for a view, an objective, a note or a tool</label>
+    <input id="command-input" type="search" placeholder="A view, an objective, a note, a tool…" autocomplete="off" data-i18n-placeholder="html.commandPlaceholder" />
+    <p class="command-scope" data-i18n="html.commandScope">Search within the active space, among the loaded elements.</p>
+    <div id="command-results" aria-live="polite"></div>
+    <div class="command-footer"><span data-i18n-html="html.footerBrowse"><kbd>↑ ↓</kbd> browse <kbd>Enter</kbd> open</span><span data-i18n-html="html.footerClose"><kbd>Esc</kbd> close</span></div>
+  </dialog>
+  <dialog id="shortcuts-dialog" aria-labelledby="shortcuts-title">
+    <div class="command-heading"><h2 id="shortcuts-title" data-i18n="html.shortcutsTitle">Your shortcuts</h2><button class="icon-button" data-close-dialog aria-label="Close shortcuts" data-i18n-aria="html.shortcutsClose">×</button></div>
+    <div class="shortcut-list"><div><span data-i18n="html.sc1">Search and navigate</span><kbd>Ctrl K</kbd></div><div><span data-i18n="html.sc2">Change space</span><kbd>Ctrl 1 / 2</kbd></div><div><span data-i18n="html.sc3">Open a view</span><kbd>Alt 1–8</kbd></div><div><span data-i18n="html.sc4">Back to the home menu</span><kbd>Esc</kbd></div><div><span data-i18n="html.sc5">Go to the previous screen</span><kbd>Alt ←</kbd></div><div><span data-i18n="html.sc6">Refresh data</span><kbd>F5</kbd></div><div><span data-i18n="html.sc7">Close a window</span><kbd>Esc</kbd></div></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="motion.js"></script>
+  <script src="helpers.js"></script>
+  <script src="i18n.js"></script>
+  <script src="views.js"></script>
+  <script src="templates.js"></script>
+  <script src="renderer.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

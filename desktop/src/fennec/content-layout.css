@@ -1,0 +1,166 @@
+
+body[data-design="graphite"] #main {
+  background: var(--aca-bg-canvas);
+  padding: 24px 24px 40px;
+}
+
+body[data-design="graphite"] .page {
+  width: 100%;
+  max-width: var(--aca-main-max, 1180px);
+  margin: 0 auto;
+}
+
+body[data-design="graphite"] .page-header {
+  margin: 0 0 24px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--aca-border-subtle);
+}
+
+body[data-design="graphite"] .page-header h1,
+body[data-design="graphite"] .page h1 {
+  margin: 0;
+  color: var(--aca-text-primary);
+  text-shadow: none;
+}
+
+body[data-design="graphite"] .page-subtitle {
+  margin: 6px 0 0;
+  color: var(--aca-text-secondary);
+}
+
+body[data-design="graphite"] .panel,
+body[data-design="graphite"] .zone-card {
+  background: var(--aca-bg-elevated);
+  border: 1px solid var(--aca-border-default);
+  border-radius: var(--aca-radius-lg);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body[data-design="graphite"] .panel::after,
+body[data-design="graphite"] .zone-card::after {
+  display: none;
+}
+
+body[data-design="graphite"] .panel-head {
+  min-height: 48px;
+  padding: 12px 16px;
+  background: transparent;
+  border-bottom: 1px solid var(--aca-border-subtle);
+  border-radius: var(--aca-radius-lg) var(--aca-radius-lg) 0 0;
+}
+
+body[data-design="graphite"] .panel-body { padding: 16px; }
+
+body[data-design="graphite"] .section-title { margin: 24px 0 12px; }
+body[data-design="graphite"] .section-title h2 { margin: 0; color: var(--aca-text-primary); }
+
+body[data-design="graphite"] .hero-grid,
+body[data-design="graphite"] .dashboard-bottom { gap: 16px; }
+
+body[data-design="graphite"]:not(.is-worktable) #chat.chat-dock.is-focus .chat-head {
+  width: min(var(--aca-chat-col), calc(100% - 32px));
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--aca-border-subtle);
+}
+
+body[data-design="graphite"]:not(.is-worktable) #chat.chat-dock.is-focus .chat-log { width: 100%; }
+
+body[data-design="graphite"]:not(.is-worktable) #chat.chat-dock.is-focus .chat-column {
+  width: min(var(--aca-chat-col), calc(100% - 32px));
+  padding: 24px 0 32px;
+}
+
+body[data-design="graphite"]:not(.is-worktable) #chat.chat-dock.is-focus .chat-empty--dense {
+  width: 100%;
+  padding: 32px 0 16px;
+}
+
+body[data-design="graphite"]:not(.is-worktable) #chat.chat-dock.is-focus .composer-wrap {
+  width: min(var(--aca-chat-col), calc(100% - 32px));
+  margin: 0 auto;
+  padding: 0 0 24px;
+  flex-shrink: 0;
+}
+
+body[data-design="graphite"]:not(.is-worktable) #chat.chat-dock.is-focus .composer { max-width: none; }
+
+body[data-design="graphite"] .continuum-rubrique h2 {
+  margin: 0 0 10px;
+  font: 600 13px/18px var(--aca-font-ui);
+  letter-spacing: 0;
+}
+
+body[data-design="graphite"] .continuum-value {
+  font: 400 15px/24px var(--aca-font-reflect, var(--aca-font-ui));
+}
+
+body[data-design="graphite"] .continuum-auth {
+  gap: 8px 14px;
+  font: 500 12px/16px var(--aca-font-mono);
+}
+
+@media (max-width: 820px) {
+  body[data-design="graphite"] #main { padding: 20px 16px 32px; }
+}
+
+body[data-design="graphite"] #main { container-type: inline-size; }
+@container (max-width: 560px) {
+  body[data-design="graphite"] .page-header { display: block; }
+  body[data-design="graphite"] .header-aside { text-align: left; padding-top: 12px; }
+  body[data-design="graphite"] .header-aside .date-label { display: none; }
+  body[data-design="graphite"] .cards-grid,
+  body[data-design="graphite"] .vault-map,
+  body[data-design="graphite"] .hero-grid,
+  body[data-design="graphite"] .dashboard-bottom,
+  body[data-design="graphite"] .screen-grid,
+  body[data-design="graphite"] .loop-board,
+  body[data-design="graphite"] .dossier-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-design="graphite"] .tool-card p { overflow-wrap: anywhere; }
+  body[data-design="graphite"] .tool-heading { min-width: 0; }
+  body[data-design="graphite"] .tool-heading h3 { min-width: 0; }
+
+}
+
+body[data-design="graphite"] #main .page-header h1,
+body[data-design="graphite"] #main .mission h2,
+body[data-design="graphite"] #main .panel-head,
+body[data-design="graphite"] #main .action-copy,
+body[data-design="graphite"] #main .stat-value,
+body[data-design="graphite"] #main .stat-foot {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+body[data-design="graphite"]:not(.is-worktable) #chat.chat-dock:not(.is-focus) .chat-column {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+body[data-design="graphite"] #main .page-header .eyebrow,
+body[data-design="graphite"] #main .page-subtitle,
+body[data-design="graphite"] #main .brief-screen .ctx-eyebrow,
+body[data-design="graphite"] #main .brief-screen .ctx-reflect {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+body[data-design="graphite"] #main .page {
+  overflow-x: clip;
+}
+
+body[data-design="graphite"] #main .page-header .eyebrow,
+body[data-design="graphite"] #main .brief-screen .ctx-eyebrow {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+

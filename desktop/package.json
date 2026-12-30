@@ -1,0 +1,26 @@
+{
+  "name": "acaos-desktop",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Local acaOS cockpit: goals, vault, tasks.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "node scripts/make.cjs package",
+    "make": "node scripts/make.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^44.3.0",
+    "electron-winstaller": "^5.4.4"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "allowScripts": {
+    "electron@44.3.0": true
+  },
+  "acaos": {
+    "pageDeDemarrage": "src/fennec/index.html"
+  }
+}

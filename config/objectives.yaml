@@ -1,0 +1,83 @@
+# acaOS - Steering objectives
+# Source of truth of the objectives of every space, measured or not. An
+# objective without a connected source is tracked here with `source: manual`.
+#
+# --- How to read a KPI ------------------------------------------------------
+# Every KPI declares how it is computed. The distinction is the same
+# everywhere in the OS (see lib/acaos/model.py):
+#
+#   type: cumulative  what happened and stays happened. Counts the EVENTS.
+#                     A confirmation recorded stays counted after the
+#                     entry closes.
+#   type: stock       what is true now. Counts the current STATUSES.
+#                     A buffer stock must tend toward its target, not
+#                     accumulate.
+#
+#   source          tracking | manual
+#   period_bounded  true = only the facts falling inside the period below
+#                   are counted. An unknown date is counted nowhere and
+#                   never becomes a zero.
+#   target_status   valid       = commitment arbitrated by the user
+#                   to_confirm  = figure set by default, never presented as
+#                                 a commitment until it is settled
+#                   no_target   = tracking, without a figure objective
+#
+# --- Deadline specific to one objective (measure.deadline, optional) --------
+#   date    YYYY-MM-DD used instead of `period.end` to bound the KPIs of this
+#           objective, only when status == valid.
+#   status  valid      = deadline arbitrated by the user, replaces the global
+#                        period for this objective
+#           to_decide  = a narrative deadline exists (notebook, note) but has
+#                        not been confirmed as a measure: the global period
+#                        stays in use (explicit fallback), and the gap is
+#                        reported by the health check rather than settled
+#                        automatically
+#   note    why it is not settled, or what is under tension
+#
+# --- Loop family (family, optional): the four verbs -------------------------
+#   Every action toward a goal is one of four verbs (lib/acaos/packs.py):
+#   hunt   find one thing among many outside candidates (a job, clients, a flat)
+#   train  repeated sessions moving a measure (a language, an instrument, weight)
+#   build  create something from zero, ends once it exists (a shop, a channel)
+#   grow   keep what exists alive and make it grow, upkeep included (a business)
+#   The verb sits on the leaf that loops: a goal without sub-goals, or each
+#   of its sub-goals. Written by hello-baby; read by lib/acaos/loops.py.
+#
+# --- Sub-goals (subgoals, optional) -----------------------------------------
+#   A goal may break down into sub-goals, each with its own id (unique in the
+#   whole tree), title and verb; each loops on its own, in
+#   data/<identity>/<goal-id>/<sub-goal-id>/. A goal with sub-goals carries no
+#   verb itself. Example:
+#     - id: lose-8kg
+#       identity: health
+#       title: "Lose 8 kg"
+#       subgoals:
+#         - {id: lose-8kg-sessions, title: "Workouts and menus", family: train}
+#         - {id: lose-8kg-coach, title: "Find a coach", family: hunt}
+#
+# --- Autonomy and sensitive goals (autonomy, sensitive; optional) ----------
+#   How far the goal's routine goes on its own (lib/acaos/autonomy.py), set
+#   on the goal, its sub-goals follow:
+#     autonomy: {level: 1, target: 3}   1 prepare, 2 adjust its own loop,
+#                                       3 queue actions for one tap, 4 act
+#                                       alone on the actions in `allowed`
+#   It rises one step at a time; a jump only after the risks were said.
+#   Without it: `autonomy` of config/preferences.yaml. sensitive: true (an
+#   addiction, mental health) keeps the routine guarded: autonomy 1,
+#   difficulty at most 2, no step skipped. Changed with scripts/autonomy.py.
+#
+# Attachment convention: every objective carries an `identity`, the slug of
+# one of the spaces of config/spaces.yaml. Same field in data/tasks.db
+# (identity column) and in the tracking registries. A missing identity is not
+# an identity.
+#
+# Shipped empty: the hello-baby welcome writes your own objectives here.
+
+schema: 3
+
+period:
+  name: "Q4 2026 - 90 days"
+  start: "2026-09-10"
+  end: "2026-12-09"
+
+objectives: []

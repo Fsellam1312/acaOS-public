@@ -1,0 +1,11 @@
+# Coherence between the user's public supports.
+#
+# One value, one source, every support displaying it says the same thing.
+# Read by: scripts/healthcheck.py --section coherence. Written empty by the
+# hello-baby welcome; the template's example lies in
+# .backups/examples-<timestamp>/config/coherence-supports.yaml.
+
+recapture_days: 30
+captures: []
+globs: []
+values: []

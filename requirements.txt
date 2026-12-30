@@ -1,0 +1,20 @@
+# acaOS foundation: required by all the core scripts (monitoring,
+# healthcheck, backup, automations, task-manager, render_views).
+#
+# Install:
+#   python -m pip install -r requirements.txt
+#
+# Do not merge with requirements-optional.txt: the dependencies of the
+# optional services (mem0, Pinecone, Slack, OpenAI, Google Sheets) must never
+# be imposed on the core at startup. See
+# that file to install them skill by skill, only if the skill is
+# actually used.
+#
+# Versions pinned on 2026-09-12, tested on Python 3.11 and 3.12 on Windows.
+
+requests==2.33.0
+PyYAML==6.0.3
+openpyxl==3.1.5
+# Required since 2026-09-27 (foundations D14): scripts that read the web when
+# no API exists. Its browser comes with: python -m playwright install chromium
+playwright==1.63.0

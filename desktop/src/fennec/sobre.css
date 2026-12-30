@@ -1,0 +1,124 @@
+/* Sobre (2026-11-29) : une seule colonne centrée, presque
+   aucun cadre, la saisie en bas, le fennec comme signe de réflexion.
+   Couleurs et fennec d'acaOS gardés. Chargée en dernier : retirer sa ligne
+   <link> dans index.html rend l'ancien style. */
+body[data-design][data-surface] {
+  --aca-bg-canvas: #111114;
+  --aca-bg-rail: #111114;
+  --aca-bg-elevated: #1b1b20;
+  --aca-bg-composer: #1b1b20;
+  --aca-bg-hover: #222228;
+  --aca-bg-sunken: #0c0c0e;
+  --aca-bg-message-agent: transparent;
+  --aca-bg-message-user: #222228;
+  --aca-border-default: #2a2a31;
+  --aca-border-subtle: #ffffff0d;
+  --sobre-col: 760px;
+  background: var(--aca-bg-canvas);
+}
+
+/* Barre du haut, rail, barre d'état : sans trait ni étiquette. */
+body[data-design][data-surface] #bar { background: var(--aca-bg-canvas); border-bottom: 0; box-shadow: none; }
+body[data-design][data-surface] #rail { background: var(--aca-bg-canvas); border-right: 0; box-shadow: none; }
+body[data-design][data-surface] #rail .rail-label { display: none; }
+body[data-design][data-surface] #rail .rail-group { padding-top: 0; margin-top: 0; }
+body[data-design][data-surface] #rail .tile,
+body[data-design][data-surface] #rail .shortcut-button { min-height: 38px; border-radius: 10px; color: var(--aca-text-secondary); background: transparent; }
+body[data-design][data-surface] #rail .tile:hover,
+body[data-design][data-surface] #rail .shortcut-button:hover { background: var(--aca-bg-hover); color: var(--aca-text-primary); }
+body[data-design][data-surface] #rail .tile.is-active { background: var(--aca-bg-hover); color: var(--aca-text-primary); }
+body[data-design][data-surface] #rail kbd { display: none; }
+body[data-design][data-surface] #statusbar { background: var(--aca-bg-canvas); border-top: 0; color: var(--aca-text-tertiary); font-size: 11px; }
+body[data-design][data-surface] #statusbar #context-label,
+body[data-design][data-surface] #statusbar kbd,
+body[data-design][data-surface] #statusbar kbd + span,
+body[data-design][data-surface] #statusbar .footer-divider { display: none; }
+
+/* Table de travail : onglets discrets, aucun cadre ; Apps masqué tant
+   qu'aucune app n'est branchée. */
+body.is-worktable[data-design] #table-toolbar { background: transparent; border: 0; }
+body.is-worktable[data-design] #table-toolbar .table-tabs button { background: transparent; border: 0; color: var(--aca-text-tertiary); font-weight: 500; }
+body.is-worktable[data-design] #table-toolbar .table-tabs button[aria-pressed="true"] { color: var(--aca-text-primary); background: var(--aca-bg-hover); }
+body.is-worktable[data-design] #table-toolbar [data-table-tab="apps"] { display: none; }
+body.is-worktable[data-design] .table-edge { border-bottom: 0; background: transparent; }
+body.is-worktable[data-design] .table-surface { border: 0; box-shadow: none; }
+
+/* La conversation : une colonne centrée. */
+body[data-design][data-surface] #chat { background: var(--aca-bg-canvas); }
+body[data-design][data-surface] #chat .chat-column,
+body[data-design][data-surface] #chat #composer-wrap { width: 100%; max-width: var(--sobre-col); margin-left: auto; margin-right: auto; box-sizing: border-box; }
+body[data-design][data-surface] #chat .chat-head { opacity: .85; }
+body[data-design][data-surface] #chat .chat-title { font-size: 13px; font-weight: 500; color: var(--aca-text-secondary); }
+body[data-design][data-surface] #chat .chat-head-btn { background: transparent; border: 0; color: var(--aca-text-tertiary); }
+body[data-design][data-surface] #chat .chat-head-btn:hover { color: var(--aca-text-primary); background: var(--aca-bg-hover); }
+
+/* Accueil : titre calme, centré. */
+body[data-design][data-surface] #chat .chat-empty { text-align: center; align-items: center; margin-left: auto; margin-right: auto; max-width: 640px; }
+body[data-design][data-surface] #chat .chat-empty > * { margin-left: auto; margin-right: auto; }
+body[data-design][data-surface] #chat .chat-empty h1 { max-width: none; font-size: 30px; line-height: 38px; font-weight: 500; letter-spacing: -0.01em; color: var(--aca-text-primary); }
+body[data-design][data-surface] #chat .chat-empty > p { color: var(--aca-text-tertiary); }
+body[data-design][data-surface] #chat .chat-empty :is(.chat-chips, .chat-suggest, .chat-empty-actions) { justify-content: center; }
+body[data-design][data-surface] #chat .chat-chip {
+  border-radius: 999px; border: 1px solid var(--aca-border-default); background: transparent;
+  color: var(--aca-text-secondary); font-weight: 500; padding: 8px 16px;
+}
+body[data-design][data-surface] #chat .chat-chip:hover { background: var(--aca-bg-hover); color: var(--aca-text-primary); }
+
+/* Saisie : une pilule arrondie. */
+body[data-design][data-surface] #chat .composer {
+  border-radius: 26px; border: 1px solid var(--aca-border-default);
+  background: var(--aca-bg-composer); box-shadow: none; padding: 6px 10px 6px 18px;
+}
+body[data-design][data-surface] #chat .composer:focus-within { border-color: var(--aca-border-strong); box-shadow: none; }
+body[data-design][data-surface] #chat .chat-options { background: transparent; border: 0; color: var(--aca-text-tertiary); border-radius: 999px; }
+body[data-design][data-surface] #chat .chat-send { border-radius: 999px; }
+body[data-design][data-surface] #chat .composer-note { text-align: center; color: var(--aca-text-tertiary); font-size: 11px; opacity: .8; }
+
+/* Messages : l'utilisateur dans une bulle à droite, l'agent en texte nu. */
+body[data-design][data-surface] #chat .msg-user .bubble { border-radius: 20px; background: var(--aca-bg-message-user); border: 0; }
+body[data-design][data-surface] #chat .msg-agent .msg-body { background: transparent; border: 0; }
+
+/* Réflexion : le fennec seul, un peu plus grand, et son texte en retrait. */
+body[data-design][data-surface] #chat .chat-status.chat-mascotte { color: var(--aca-text-tertiary); font-size: 13px; }
+body[data-design][data-surface] #chat .chat-status.chat-mascotte .aca-mascotte { width: 56px; height: 28px; }
+
+/* Vue d'ensemble sobre (2026-11-29) : une colonne, le prochain geste d'abord,
+   l'annulation en un bouton ; ni numéros de rubrique ni identifiants. */
+body[data-design][data-surface] .brief-screen { max-width: var(--sobre-col); margin: 0 auto; padding: 8px 0 40px; }
+body[data-design][data-surface] .brief-screen .n,
+body[data-design][data-surface] .brief-screen .trans,
+body[data-design][data-surface] .brief-screen .node,
+body[data-design][data-surface] .brief-screen .perc-legend,
+body[data-design][data-surface] .brief-screen .auth-minimal,
+body[data-design][data-surface] .brief-screen .return-path,
+body[data-design][data-surface] .brief-screen .auth-grid,
+body[data-design][data-surface] .brief-screen .auth-note,
+body[data-design][data-surface] .brief-screen .entry-proof,
+body[data-design][data-surface] .brief-screen .sceau { display: none; }
+body[data-design][data-surface] .brief-screen .spine { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
+body[data-design][data-surface] .brief-screen .entry { margin: 0; padding: 0; border: 0; }
+body[data-design][data-surface] .brief-screen .ctx-eyebrow,
+body[data-design][data-surface] .brief-screen .ctx-label,
+body[data-design][data-surface] .brief-screen .rubrique-tag,
+body[data-design][data-surface] .brief-screen .entry-state,
+body[data-design][data-surface] .brief-screen .entry-date,
+body[data-design][data-surface] .brief-screen .meta { color: var(--aca-text-tertiary); font-size: 12px; letter-spacing: 0; text-transform: none; margin: 0 0 4px; }
+body[data-design][data-surface] .brief-screen .ctx-reflect { font-size: 26px; line-height: 34px; font-weight: 500; margin: 4px 0 0; }
+body[data-design][data-surface] .brief-screen .result-banner { margin-top: 16px; padding: 0; background: transparent; border: 0; }
+body[data-design][data-surface] .brief-screen .result-banner .title { margin: 0; color: var(--aca-text-secondary); font-size: 14px; }
+body[data-design][data-surface] .brief-screen :is(.focal-panel, .auth-card) {
+  background: var(--aca-bg-elevated); border: 1px solid var(--aca-border-default); border-left: 1px solid var(--aca-border-default);
+  border-radius: 16px; padding: 18px 20px; box-shadow: none;
+}
+body[data-design][data-surface] .brief-screen .focal-panel .entry-body { font-size: 18px; line-height: 26px; font-weight: 500; margin: 2px 0 14px; }
+body[data-design][data-surface] .brief-screen .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+body[data-design][data-surface] .brief-screen :is(.chip, .btn-neutral, .btn-ghost, .text-button) {
+  border-radius: 999px; border: 1px solid var(--aca-border-default); background: transparent;
+  color: var(--aca-text-secondary); font: 500 13px/1 var(--aca-font-ui); padding: 9px 16px; cursor: pointer;
+}
+body[data-design][data-surface] .brief-screen :is(.chip, .btn-neutral, .btn-ghost, .text-button):hover { background: var(--aca-bg-hover); color: var(--aca-text-primary); }
+body[data-design][data-surface] .brief-screen .chip--primary { background: var(--aca-brand); border-color: transparent; color: var(--aca-accent-ink); }
+body[data-design][data-surface] .brief-screen .chip--primary:hover { background: var(--aca-accent-hover); color: var(--aca-accent-ink); }
+body[data-design][data-surface] .brief-screen .entry--observation .entry-body { color: var(--aca-text-secondary); margin: 0 0 6px; }
+body[data-design][data-surface] .brief-screen .trace-details summary { color: var(--aca-text-tertiary); font-size: 12px; cursor: pointer; }
+body[data-design][data-surface] .brief-screen .auth-actions { margin-top: 0; }

@@ -1,0 +1,19 @@
+# The life spaces followed by acaOS. Source of truth: this file.
+#
+# A space = a large part of life that has its own tone, objectives and data:
+# "Work", "Music", "Shop", "Personal", "Corporate career"... any number.
+# The first-run welcome (hello-baby skill) writes this file from your answers.
+# By hand, keep the format:
+#   name    what the shell displays
+#   slug    technical: lowercase, digits, hyphens. It names your folders
+#           data/<slug>/ and your identity tags in objectives and tasks
+#   nature  one sentence saying what this space lives on
+#   example true only on the spaces shipped as examples: the cockpit
+#           stays a demo while every space carries it. hello-baby never
+#           writes it
+#
+# Empty until hello-baby has asked you for your spaces.
+
+schema: 1
+
+spaces: []

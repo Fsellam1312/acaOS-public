@@ -1,0 +1,312 @@
+
+:root {
+  --aca-shell-bar: 48px;
+  --aca-shell-rail: var(--aca-rail-width);
+  --aca-shell-status: 28px;
+  --aca-shell-chat: 400px;
+}
+body[data-design="graphite"] #bar {
+  height: var(--aca-shell-bar);
+  min-height: var(--aca-shell-bar);
+  padding: 0 16px;
+  gap: 16px;
+  background: var(--aca-bg-rail);
+  border-bottom: 1px solid var(--aca-border-subtle);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body[data-design="graphite"] #shell { min-height: 0; flex-direction: row; position: relative; }
+body[data-design="graphite"] #rail {
+  width: var(--aca-shell-rail);
+  min-width: var(--aca-shell-rail);
+  padding: 4px 8px 12px;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--aca-bg-rail);
+  border-right: 1px solid var(--aca-border-subtle);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body[data-design="graphite"][data-rail="hidden"] #rail { display: none; }
+body[data-design="graphite"] #main { min-width: 0; padding: 24px 24px 40px; }
+body[data-design="graphite"] #chat.chat-dock { min-width: 0; }
+body[data-design="graphite"] #statusbar {
+  height: var(--aca-shell-status);
+  min-height: var(--aca-shell-status);
+  padding: 0 12px;
+}
+body[data-design="graphite"] #rail-beam { display: none !important; }
+@media (max-width: 768px) {
+  body[data-design="graphite"] #rail {
+    width: var(--aca-rail-width-icon);
+    min-width: var(--aca-rail-width-icon);
+    padding: 18px 6px 12px;
+    align-items: center;
+  }
+  body[data-design="graphite"] #rail .tile {
+    padding: 12px 9px;
+    justify-content: center;
+    gap: 0;
+  }
+  body[data-design="graphite"] #rail .nav-icon { display: inline-block; }
+  body[data-design="graphite"] #rail .tile > span:not(.nav-icon),
+  body[data-design="graphite"] #rail .tile kbd,
+  body[data-design="graphite"] #rail .rail-label,
+  body[data-design="graphite"] #rail .rail-note,
+  body[data-design="graphite"] #rail .rail-foot,
+  body[data-design="graphite"] #rail .shortcut-button { display: none; }
+  body[data-design="graphite"] #main { padding: 16px 16px 32px; }
+}
+
+body[data-design="graphite"] #rail-toggle:focus-visible,
+body[data-design="graphite"] .aca-explorer :focus-visible {
+  outline: var(--aca-focus-ring-width) solid var(--aca-focus-ring-color);
+  outline-offset: -2px;
+}
+
+@media (min-width: 1101px) {
+  body[data-design="graphite"] #chat.chat-dock:not(.is-focus):not(.is-collapsed) {
+    flex-shrink: 1;
+    min-width: 300px;
+  }
+  body[data-design="graphite"][data-chat-dock="open"] #main { min-width: 360px; }
+}
+
+body[data-design="graphite"] #shell {
+  min-width: 0;
+  overflow-x: hidden;
+}
+body[data-design="graphite"] #main {
+  min-width: 0;
+  overflow-x: hidden;
+}
+body[data-design="graphite"] #main .page {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-design="graphite"] #rail .tile {
+  min-width: 0;
+  overflow: hidden;
+}
+body[data-design="graphite"] #rail .tile > span:not(.nav-icon):not(.tile-state):not(.fil-meta) {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-design="graphite"] #rail .fil-meta {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 4.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 var(--aca-text-caption, 11px)/var(--aca-leading-caption, 1.3) var(--aca-font-ui, inherit);
+  color: var(--aca-text-tertiary);
+}
+body[data-design="graphite"] #rail .tile kbd { flex-shrink: 0; }
+
+body[data-design="graphite"][data-chat-dock="open"] .screen-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+body[data-design="graphite"][data-chat-dock="open"] .dashboard-bottom {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body[data-design="graphite"] #main .page,
+body[data-design="graphite"] #main .page-header,
+body[data-design="graphite"] #main .brief-screen,
+body[data-design="graphite"] #main .dashboard-bottom,
+body[data-design="graphite"] #main .hero-grid,
+body[data-design="graphite"] #main .screen-grid,
+body[data-design="graphite"] #main .stack,
+body[data-design="graphite"] #main .panel {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-design="graphite"] #main .page-header {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+body[data-design="graphite"] #main .page-header > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+body[data-design="graphite"] #main .page-header .eyebrow,
+body[data-design="graphite"] #main .brief-screen .ctx-eyebrow {
+
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-design="graphite"] #main .page-header h1,
+body[data-design="graphite"] #main .page-header .page-subtitle,
+body[data-design="graphite"] #main .brief-screen .ctx-reflect,
+body[data-design="graphite"] #main .brief-screen .ctx-meta {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+body[data-design="graphite"] #main .header-aside {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(230px, 42%);
+  overflow: hidden;
+}
+body[data-design="graphite"] #main .header-aside .date-label,
+body[data-design="graphite"] #main .header-aside .period-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+body[data-design="graphite"] .screen-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+body[data-design="graphite"] .dashboard-bottom {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+}
+body[data-design="graphite"] .hero-grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+body[data-design="graphite"][data-chat-dock="open"] .dashboard-bottom,
+body[data-design="graphite"][data-chat-dock="open"] .hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+body[data-design="graphite"] #main .panel-head,
+body[data-design="graphite"] #main .panel-head h2,
+body[data-design="graphite"] #main .action-copy,
+body[data-design="graphite"] #main .action-copy strong,
+body[data-design="graphite"] #main .kpi-row,
+body[data-design="graphite"] #main .stat-label,
+body[data-design="graphite"] #main .stat-value,
+body[data-design="graphite"] #main .stat-foot,
+body[data-design="graphite"] #main .progress-title {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+body[data-design="graphite"] #bar {
+  min-width: 0;
+  overflow: hidden;
+}
+body[data-design="graphite"] #bar .workspaces {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(280px, 36vw);
+  overflow: hidden;
+}
+body[data-design="graphite"] #bar .brand,
+body[data-design="graphite"] #bar .bar-actions,
+body[data-design="graphite"] #bar #rail-toggle,
+body[data-design="graphite"] #bar .search-launch {
+  flex-shrink: 0;
+}
+body[data-design="graphite"] #bar .ws {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(280px, 36vw);
+  overflow: hidden;
+}
+body[data-design="graphite"] #bar .ws .workspace-dot {
+  flex: 0 0 auto;
+}
+body[data-design="graphite"] #bar .ws > span:not(.workspace-dot):not(.workspace-detail) {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-design="graphite"] #main .brief-screen,
+body[data-design="graphite"] #main .brief-screen .spine,
+body[data-design="graphite"] #main .brief-screen .ctx,
+body[data-design="graphite"] #main .brief-screen .entry,
+body[data-design="graphite"] #main .brief-screen .entry--observation,
+body[data-design="graphite"] #main .brief-screen .focal-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-design="graphite"] #main .brief-screen .ctx-eyebrow {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-design="graphite"] #main .page-header .eyebrow {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-design="graphite"] #main .brief-screen .entry-body,
+body[data-design="graphite"] #main .brief-screen .entry--observation .entry-body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+body[data-design="graphite"] #bar .workspace-detail,
+body.is-worktable #bar .workspace-detail,
+body[data-design="graphite"] #bar .ws .workspace-detail {
+  display: none !important;
+  max-width: 0 !important;
+  width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+}
+body[data-design="graphite"] #bar .workspaces {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(280px, 36vw);
+  overflow: hidden;
+}
+body[data-design="graphite"] #bar .ws {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(280px, 36vw);
+  overflow: hidden;
+}
+body[data-design="graphite"] #bar .ws > span:not(.workspace-dot):not(.workspace-detail) {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-design="graphite"] #chat .chat-title,
+body[data-design="graphite"] #chat.chat-dock .chat-title {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

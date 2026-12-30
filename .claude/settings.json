@@ -1,0 +1,87 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/*)",
+      "Bash(python3 .claude/*)",
+      "Bash(python3 lib/*)",
+      "Bash(python scripts/*)",
+      "Bash(python .claude/*)",
+      "Bash(python lib/*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)",
+      "Bash(date:*)",
+      "Bash(chmod:*)",
+      "Bash(python .claude/skills/task-manager/scripts/task_db.py list)",
+      "PowerShell(python scripts/*)",
+      "PowerShell(python .claude/*)",
+      "PowerShell(python lib/*)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-Date *)",
+      "PowerShell(mkdir *)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/credentials.json)",
+      "Read(**/token.json)",
+      "Edit(**/.env)",
+      "Edit(**/credentials.json)",
+      "Edit(**/token.json)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/boot.py"],
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/memory_capture.py"],
+            "async": true,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guardrail_check.py"],
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/validate_output.py"],
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}

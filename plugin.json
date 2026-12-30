@@ -1,0 +1,54 @@
+{
+  "name": "acaos",
+  "version": "1.1.0",
+  "description": "acaOS (Local Edition): Turn Claude Code in VS Code into your AI business assistant with skills, agents, file-based memory, and safety hooks. No server, no webapp, no deployment. Based on AI OS (Local Edition) by Thomas Berton.",
+  "author": "acaFly - initial foundation based on AI OS (Local Edition) by Thomas Berton (https://thomas-berton.com)",
+  "license": "MIT",
+  "homepage": "https://github.com/Fsellam1312/acaOS-public",
+  "skills": [
+    "artiste-voleur",
+    "build",
+    "grill-me",
+    "grilling",
+    "grow",
+    "hello-baby",
+    "hunt",
+    "memory",
+    "monitoring",
+    "research",
+    "scheduler",
+    "skill-creator",
+    "task-manager",
+    "train",
+    "weekly-review"
+  ],
+  "agents": [
+    "researcher",
+    "content-writer",
+    "code-reviewer"
+  ],
+  "hooks": {
+    "Stop": [
+      ".claude/hooks/memory_capture.py"
+    ],
+    "PreToolUse": [
+      ".claude/hooks/guardrail_check.py"
+    ],
+    "PostToolUse": [
+      ".claude/hooks/validate_output.py"
+    ]
+  },
+  "requires": {
+    "claude-code": ">=1.0.0",
+    "python": ">=3.9"
+  },
+  "keywords": [
+    "ai-os",
+    "local",
+    "business-automation",
+    "skills",
+    "agents",
+    "memory",
+    "hooks"
+  ]
+}

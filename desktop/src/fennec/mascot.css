@@ -1,0 +1,207 @@
+
+
+:root {
+  --mascot-body: #3A3E48;
+  --mascot-body-hi: #6B5FD4;
+  --mascot-body-lo: #4A3FA8;
+  --mascot-hi: var(--aca-mascot-hi, var(--aca-brand, #B3A0DC));
+  --mascot-outline: #2A2E38;
+  --mascot-eye: #12141A;
+  --mascot-smile: #E8EAED;
+  --mascot-dot: var(--aca-mascot-dot, #A8AEB6);
+}
+
+.aca-mascot {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+  color: var(--mascot-body);
+}
+
+.aca-mascot .m-body {
+  fill: var(--mascot-body);
+  stroke: var(--mascot-outline);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.aca-mascot .m-hi { fill: var(--mascot-hi); opacity: .38; }
+.aca-mascot .m-facet { fill: none; stroke: var(--mascot-hi); stroke-width: 1.05; stroke-linecap: round; opacity: .28; }
+.aca-mascot .m-eye { fill: var(--mascot-eye); }
+.aca-mascot .m-eyes { transform-box: fill-box; transform-origin: center; }
+.aca-mascot .m-eye-l,
+.aca-mascot .m-eye-r { transform-box: fill-box; transform-origin: center; }
+.aca-mascot .m-smile {
+  fill: none;
+  stroke: var(--mascot-smile);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-origin: 16px 20px;
+}
+.aca-mascot .m-dot { fill: var(--mascot-dot); opacity: 0; }
+
+.aca-mascot.is-idle .m-figure {
+  transform-origin: 16px 28px;
+  animation: mascot-breathe 2.8s ease-in-out infinite;
+}
+.aca-mascot.is-idle .m-hi {
+  animation: mascot-hi-drift 2.8s ease-in-out infinite;
+}
+
+.aca-mascot.is-think .m-eyes {
+  animation: mascot-gaze 2.6s ease-in-out infinite;
+}
+.aca-mascot.is-think .m-eye-l,
+.aca-mascot.is-think .m-eye-r {
+  animation: mascot-blink 2.4s ease-in-out infinite;
+}
+.aca-mascot.is-think .m-eye-r { animation-delay: .1s; }
+.aca-mascot.is-think .m-dot { opacity: .85; }
+.aca-mascot.is-think .m-dot-1 { animation: mascot-dot 1.2s ease-in-out infinite; }
+.aca-mascot.is-think .m-dot-2 { animation: mascot-dot 1.2s ease-in-out .2s infinite; }
+.aca-mascot.is-think .m-dot-3 { animation: mascot-dot 1.2s ease-in-out .4s infinite; }
+
+.aca-mascot.is-stream .m-figure {
+  transform-origin: 16px 16px;
+  animation: mascot-pulse 1.35s ease-in-out infinite;
+}
+.aca-mascot.is-stream .m-hi {
+  animation: mascot-hi-pulse 1.35s ease-in-out infinite;
+}
+.aca-mascot.is-stream .m-facet {
+  animation: mascot-hi-pulse 1.35s ease-in-out infinite;
+}
+
+.aca-mascot.is-done .m-smile {
+  opacity: 1;
+  animation: mascot-smile-in .16s ease-out both;
+}
+.aca-mascot.is-done .m-figure {
+  transform-origin: 16px 28px;
+  animation: mascot-settle .18s ease-out both;
+}
+
+.aca-mascot.is-still .m-figure,
+.aca-mascot.is-still .m-hi,
+.aca-mascot.is-still .m-facet,
+.aca-mascot.is-still .m-eyes,
+.aca-mascot.is-still .m-eye-l,
+.aca-mascot.is-still .m-eye-r,
+.aca-mascot.is-still .m-dot,
+.aca-mascot.is-still .m-smile { animation: none !important; }
+.aca-mascot.is-still .m-smile { opacity: 0; }
+.aca-mascot.is-still .m-dot { opacity: 0; }
+.aca-mascot.is-still .m-eyes { transform: none; }
+
+@keyframes mascot-breathe {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-0.7px) scale(1.025, 0.985); }
+}
+@keyframes mascot-hi-drift {
+  0%, 100% { opacity: .34; }
+  50% { opacity: .48; }
+}
+@keyframes mascot-blink {
+  0%, 42%, 54%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.12); }
+}
+@keyframes mascot-gaze {
+  0%, 100% { transform: translate(0, 0); }
+  35% { transform: translate(1.15px, -0.75px); }
+  70% { transform: translate(0.55px, -0.35px); }
+}
+@keyframes mascot-dot {
+  0%, 100% { opacity: .2; transform: translateY(0); }
+  40% { opacity: .95; transform: translateY(-1.2px); }
+}
+@keyframes mascot-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.045); opacity: .92; }
+}
+@keyframes mascot-hi-pulse {
+  0%, 100% { opacity: .32; }
+  50% { opacity: .55; }
+}
+@keyframes mascot-smile-in {
+  from { opacity: 0; transform: scaleX(0.6); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes mascot-settle {
+  from { transform: scale(1.04); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aca-mascot .m-figure,
+  .aca-mascot .m-hi,
+  .aca-mascot .m-facet,
+  .aca-mascot .m-eyes,
+  .aca-mascot .m-eye-l,
+  .aca-mascot .m-eye-r,
+  .aca-mascot .m-dot,
+  .aca-mascot .m-smile {
+    animation: none !important;
+  }
+  .aca-mascot.is-think .m-dot { opacity: .7; }
+  .aca-mascot.is-think .m-eyes { transform: translate(0.9px, -0.55px); }
+  .aca-mascot.is-done .m-smile { opacity: 1; }
+}
+
+.chat-empty .aca-mascot {
+  margin-bottom: 8px;
+  opacity: .96;
+}
+.msg-agent .aca-mascot {
+  margin-top: 2px;
+}
+.chat-status .aca-mascot {
+  width: 18px;
+  height: 18px;
+}
+.chat-head-mascot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+.chat-head-mascot .aca-mascot { width: 22px; height: 22px; }
+.chat-head-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.chat-head-copy { min-width: 0; flex: 1; }
+.brand .aca-mascot { width: 34px; height: 34px; }
+.drawer-head .aca-mascot { width: 26px; height: 26px; }
+.welcome-card .aca-mascot { margin-bottom: 4px; }
+
+.chat-chip {
+  transition: background .14s ease-out, border-color .14s ease-out, color .14s ease-out, transform .12s ease-out;
+}
+.chat-chip:active { transform: scale(0.98); }
+.chat-send,
+.chat-head-btn,
+.chat-options {
+  transition: background .14s ease-out, border-color .14s ease-out, color .14s ease-out, opacity .12s ease-out, transform .12s ease-out;
+}
+.chat-send:active:not(:disabled),
+.chat-head-btn:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-chip:active,
+  .chat-send:active:not(:disabled),
+  .chat-head-btn:active { transform: none; }
+}
+
+/* Mascotte animée (kit v2, thème sombre). Les SVG gèrent eux-mêmes « réduire les animations ». */
+.chat-thread { display: contents; }
+#chat .chat-status.chat-mascotte { gap: 10px; }
+#chat .chat-status.chat-mascotte[hidden] { display: none; }
+#chat .chat-status.chat-mascotte .aca-mascotte { display: block; width: 44px; height: 22px; flex-shrink: 0; }
+.chat-column.is-lancement > :not(.chat-lancement) { display: none; }
+.chat-lancement { display: grid; place-items: center; min-height: 60vh; }
+.chat-lancement .aca-lancement { display: block; width: 260px; max-width: 70%; height: auto; }
+

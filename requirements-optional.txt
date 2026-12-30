@@ -1,0 +1,19 @@
+# Dependencies of the optional services, never installed automatically at
+# core startup (see requirements.txt). Install only the line matching
+# the skill you actually use, along with its .env key.
+#
+# Install one specific line:
+#   python -m pip install python-dotenv==1.0.1
+#
+# --- memory (Layer 3, semantic search): OPENAI_API_KEY, PINECONE_API_KEY
+python-dotenv==1.0.1
+mem0ai==0.1.29
+pinecone-client==5.0.1
+
+# --- research-lead: Perplexity, OpenAI, Slack, Google Sheets -----------------
+slack-sdk==3.31.0
+openai==1.51.0
+google-auth==2.34.0
+google-auth-oauthlib==1.2.1
+google-auth-httplib2==0.2.0
+google-api-python-client==2.146.0

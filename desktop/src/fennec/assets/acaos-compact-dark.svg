@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="-136 0 272 135" width="272" height="135">
+  <title>acaOS – logo Compact (tête blanche, pour fond sombre)</title>
+  <g id="degrades" inkscape:groupmode="layer" inkscape:label="degrades">
+    <defs>
+      <linearGradient id="g-oeil" gradientUnits="objectBoundingBox" x1="0.35" y1="0" x2="0.15" y2="1">
+        <stop offset="0" stop-color="#5c5b68"/><stop offset="0.5" stop-color="#45444f"/><stop offset="1" stop-color="#5c5b68"/>
+      </linearGradient>
+      <linearGradient id="g-nez" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5c5b68"/><stop offset="1" stop-color="#45444f"/>
+      </linearGradient>
+    </defs>
+  </g>
+  <g id="silhouette" inkscape:groupmode="layer" inkscape:label="silhouette">
+    <path id="contour" fill="#eeedf2" d="M 0.0,124.6 C -11.0,125.0 -22.0,121.6 -30.5,117.6 C -43.0,111.5 -57.0,101.2 -62.4,95.3 L -59.7,91.6 L -73.0,81.6 L -66.5,70.0 C -87.0,66.0 -108.0,54.0 -117.5,37.0 C -123.5,27.0 -126.5,16.0 -127.0,7.0 C -101.0,10.6 -66.0,15.6 -54.0,20.5 C -48.0,23.0 -43.0,26.0 -39.5,28.5 C -30.0,19.0 -16.0,14.0 0.0,14.0 C 16.0,14.0 30.0,19.0 39.5,28.5 C 43.0,26.0 48.0,23.0 54.0,20.5 C 66.0,15.6 101.0,10.6 127.0,7.0 C 126.5,16.0 123.5,27.0 117.5,37.0 C 108.0,54.0 87.0,66.0 66.5,70.0 L 73.0,81.6 L 59.7,91.6 L 62.4,95.3 C 57.0,101.2 43.0,111.5 30.5,117.6 C 22.0,121.6 11.0,125.0 0.0,124.6 Z"/>
+  </g>
+  <g id="oreilles-interieur" inkscape:groupmode="layer" inkscape:label="oreilles-interieur" fill="#c3bfd2">
+    <path id="oreille-g" d="M -125.40,13.50 C -106,23 -76,36.50 -58.40,51.80 L -66.20,69.20 C -87,65.20 -107,53.50 -116.80,37.20 C -122.40,27.50 -125,20 -125.40,13.50 Z"/>
+    <path id="oreille-d" d="M 125.40,13.50 C 106,23 76,36.50 58.40,51.80 L 66.20,69.20 C 87,65.20 107,53.50 116.80,37.20 C 122.40,27.50 125,20 125.40,13.50 Z"/>
+  </g>
+  <g id="yeux" inkscape:groupmode="layer" inkscape:label="yeux" fill="url(#g-oeil)">
+    <path id="oeil-g" d="M -45.80,63.40 C -34,69 -20,79 -13.40,86.80 C -20,87.60 -27,87.80 -32.50,87.60 C -39.50,82 -44,74 -45.80,63.40 Z"/>
+    <path id="oeil-d" d="M 45.80,63.40 C 34,69 20,79 13.40,86.80 C 20,87.60 27,87.80 32.50,87.60 C 39.50,82 44,74 45.80,63.40 Z"/>
+  </g>
+  <g id="nez" inkscape:groupmode="layer" inkscape:label="nez">
+    <path id="nez-forme" fill="url(#g-nez)" d="M -6.80,95.90 L 6.80,95.90 C 7.60,95.90 7.80,96.90 7.30,97.50 L 0.80,105.40 C 0.40,105.90 -0.40,105.90 -0.80,105.40 L -7.30,97.50 C -7.80,96.90 -7.60,95.90 -6.80,95.90 Z"/>
+  </g>
+</svg>

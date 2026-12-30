@@ -1,0 +1,92 @@
+/* R4: presentation only. Existing layout, navigation and action hooks stay in place. */
+body[data-design="graphite"] {
+  --aca-brand: #bba5fc;
+  --aca-focus: #bba5fc;
+  --aca-accent: #a78bfa;
+  --aca-accent-hover: #bca5ff;
+  --aca-accent-pressed: #9475e8;
+  --aca-accent-muted: #a78bfa33;
+  --aca-accent-soft: #a78bfa14;
+  --aca-accent-on: #21172f;
+  --aca-accent-ink: #21172f;
+  --aca-bg-canvas: #17171c;
+  --aca-bg-rail: #202026;
+  --aca-bg-elevated: #24242d;
+  --aca-bg-composer: #202026;
+  --aca-bg-hover: #30303b;
+  --aca-bg-active: #a78bfa1c;
+  --aca-bg-sunken: #121217;
+  --aca-bg-message-agent: #17171c;
+  --aca-bg-message-user: #262630;
+  --aca-text-primary: #eeedf2;
+  --aca-text-secondary: #b2aebd;
+  --aca-text-tertiary: #a39fae;
+  --aca-text-inverse: #17171c;
+  --aca-border-default: #393641;
+  --aca-border-control: #817b8d;
+  --aca-agent-stream: #bba5fc;
+  --aca-alert-permission: var(--aca-accent);
+  --aca-state-autorisable-ink: var(--aca-accent);
+  --aca-state-autorisable-fill: var(--aca-accent);
+  --aca-state-autorisable-soft: var(--aca-accent-soft);
+  --aca-state-autorisable-border: #a78bfa55;
+  --aca-ready-underline: #a78bfa66;
+  --aca-verb-tint: var(--aca-accent-soft);
+  --aca-font-ui: "Segoe UI Variable", "Segoe UI", "Space Grotesk", sans-serif;
+  --bg: var(--aca-bg-canvas);
+  --bg-canvas: var(--aca-bg-canvas);
+  --bg-rail: var(--aca-bg-rail);
+  --bg-elevated: var(--aca-bg-elevated);
+  --bg-composer: var(--aca-bg-composer);
+  --bg-hover: var(--aca-bg-hover);
+  --bg-active: var(--aca-bg-active);
+  --rail: var(--aca-bg-rail);
+  --panel: var(--aca-bg-elevated);
+  --raised: var(--aca-bg-hover);
+  --fg: var(--aca-text-primary);
+  --muted: var(--aca-text-secondary);
+  --faint: var(--aca-text-tertiary);
+  --ui: var(--aca-font-ui);
+  --accent: var(--aca-accent);
+  --accent-hover: var(--aca-accent-hover);
+  --accent-ink: var(--aca-accent-ink);
+  --accent-soft: var(--aca-accent-soft);
+  --line: var(--aca-border-default);
+  --shadow-0: var(--aca-bg-canvas);
+  --shadow-1: var(--aca-bg-rail);
+  --shadow-2: var(--aca-bg-elevated);
+  --shadow-3: var(--aca-bg-active);
+  --shadow-fg: var(--aca-text-primary);
+}
+body[data-design="graphite"] .tile.is-active { color: var(--aca-brand); background: var(--aca-bg-active); }
+body[data-design="graphite"] :is(.brand-word,.brand-os) { color: var(--aca-text-primary); }
+body[data-design="graphite"] #chat :is(.message-author,.chat-context) { font-family: var(--aca-font-ui); }
+body[data-design="graphite"] #chat .message-author { color: var(--aca-text-primary); font-size: 13px; font-weight: 600; }
+body[data-design="graphite"] :is(.aca-mark,.aca-mascot) {
+  object-fit: contain; background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+body[data-design="graphite"] :is(.chat-head-mark,.chat-head-mascot) {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+body[data-design="graphite"] #chat .chat-status { color: var(--aca-text-secondary); gap: 9px; font-size: 13px; }
+body[data-design="graphite"] #chat .chat-status .aca-mascot { display: block; width: 44px; height: auto; flex-shrink: 0; transform-origin: center; }
+body[data-design="graphite"] #chat .chat-status::before { display: none; }
+body[data-design="graphite"] #chat .chat-status .aca-mascot:is(.is-think,.is-stream) { animation: compact-working 2.8s ease-in-out infinite; }
+body[data-design="graphite"] #chat .msg-agent > .aca-mascot { width: 24px; height: auto; margin-top: 5px; }
+body[data-design="graphite"] #chat .message-action[data-chat-copy] {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+  padding: 6px; border: 0; background: transparent; color: var(--aca-text-secondary);
+}
+body[data-design="graphite"] #chat .message-action[data-chat-copy]:hover { color: var(--aca-text-primary); background: var(--aca-bg-hover); }
+body[data-design="graphite"] #chat .message-action[data-chat-copy] svg { width: 16px; height: 16px; }
+body[data-design="graphite"] #chat .message-actions { opacity: 1; }
+body[data-design="graphite"] #chat .chat-head-btn { font-weight: 500; }
+body[data-design="graphite"] #chat .composer { border-radius: 12px; }
+body[data-design="graphite"] #chat .chat-chip { border-radius: 8px; }
+@keyframes compact-working { 0%,100% { transform: scale(1); opacity: .86; } 50% { transform: scale(1.045); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  body[data-design="graphite"] #chat .aca-mascot { animation: none !important; transform: none !important; }
+}
+@media (forced-colors: active) {
+  body[data-design="graphite"] #chat .message-action[data-chat-copy] { color: ButtonText; }
+}

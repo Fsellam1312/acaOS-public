@@ -1,0 +1,247 @@
+
+
+.continuum-dossier,
+.dossier.continuum-dossier {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+
+  --glyph-stroke: 1.35;
+  --glyph-stroke-color: var(--aca-text-secondary, #A8AEB6);
+  --glyph-fill: transparent;
+  --glyph-fill-opacity: 0;
+  --glyph-tab-fill: transparent;
+  --glyph-mark-opacity: 0;
+  --glyph-mark-fill: var(--aca-text-secondary, #A8AEB6);
+  --glyph-check-opacity: 0;
+  --glyph-notch-opacity: 0.55;
+  --glyph-mut: var(--aca-duration-normal, 180ms);
+}
+
+.continuum-dossier-mark,
+.dossier-glyph {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  width: 24px;
+  height: 24px;
+  color: var(--glyph-stroke-color);
+  pointer-events: none;
+}
+
+.continuum-dossier-mark svg,
+.dossier-glyph svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+}
+
+.continuum-dossier-mark .glyph-plaque,
+.dossier-glyph .glyph-plaque {
+  fill: var(--glyph-fill);
+  fill-opacity: var(--glyph-fill-opacity);
+  stroke: var(--glyph-stroke-color);
+  stroke-width: var(--glyph-stroke);
+  stroke-linejoin: round;
+  transition:
+    fill var(--glyph-mut) ease,
+    fill-opacity var(--glyph-mut) ease,
+    stroke var(--glyph-mut) ease,
+    stroke-width var(--glyph-mut) ease;
+}
+
+.continuum-dossier-mark .glyph-tab,
+.dossier-glyph .glyph-tab {
+  fill: var(--glyph-tab-fill);
+  fill-opacity: var(--glyph-fill-opacity);
+  stroke: var(--glyph-stroke-color);
+  stroke-width: var(--glyph-stroke);
+  stroke-linejoin: round;
+  transition:
+    fill var(--glyph-mut) ease,
+    fill-opacity var(--glyph-mut) ease,
+    stroke var(--glyph-mut) ease,
+    stroke-width var(--glyph-mut) ease;
+}
+
+.continuum-dossier-mark .glyph-notch,
+.dossier-glyph .glyph-notch {
+  fill: none;
+  stroke: var(--glyph-stroke-color);
+  stroke-width: calc(var(--glyph-stroke) * 0.85);
+  stroke-linecap: round;
+  opacity: var(--glyph-notch-opacity);
+  transition: stroke var(--glyph-mut) ease, opacity var(--glyph-mut) ease;
+}
+
+.continuum-dossier-mark .glyph-mark,
+.dossier-glyph .glyph-mark {
+  fill: var(--glyph-mark-fill);
+  opacity: var(--glyph-mark-opacity);
+  stroke: none;
+  transition: opacity var(--glyph-mut) ease, fill var(--glyph-mut) ease;
+}
+
+.continuum-dossier-mark .glyph-check,
+.dossier-glyph .glyph-check {
+  fill: none;
+  stroke: var(--aca-text-secondary, #A8AEB6);
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: var(--glyph-check-opacity);
+  transition: opacity var(--glyph-mut) ease;
+}
+
+.continuum-dossier[data-etat="ouvert"],
+.dossier[data-etat="ouvert"] {
+  --glyph-stroke: 1.35;
+  --glyph-stroke-color: var(--aca-text-secondary, #A8AEB6);
+  --glyph-fill: transparent;
+  --glyph-fill-opacity: 0;
+  --glyph-tab-fill: transparent;
+  --glyph-mark-opacity: 0;
+  --glyph-check-opacity: 0;
+  --glyph-notch-opacity: 0.5;
+}
+
+.continuum-dossier[data-etat="demande"],
+.dossier[data-etat="demande"] {
+  --glyph-stroke: 1.85;
+  --glyph-stroke-color: var(--aca-state-autorisable-ink, var(--aca-accent, #D4896A));
+  --glyph-fill: var(--aca-state-autorisable-soft, #D4896A14);
+  --glyph-fill-opacity: 1;
+  --glyph-tab-fill: var(--aca-state-autorisable-soft, #D4896A14);
+  --glyph-mark-opacity: 1;
+  --glyph-mark-fill: var(--aca-state-autorisable-fill, var(--aca-accent, #D4896A));
+  --glyph-check-opacity: 0;
+  --glyph-notch-opacity: 0.85;
+}
+
+.continuum-dossier[data-etat="envoye"],
+.dossier[data-etat="envoye"] {
+  --glyph-stroke: 1.15;
+  --glyph-stroke-color: var(--aca-state-execute-ink, #A8AEB6);
+  --glyph-fill: #3A4050;
+  --glyph-fill-opacity: 0.92;
+  --glyph-tab-fill: #3A4050;
+  --glyph-mark-opacity: 0;
+  --glyph-check-opacity: 1;
+  --glyph-notch-opacity: 0.35;
+}
+
+.continuum-dossier[data-etat="ouvert-apres-retrait"],
+.continuum-dossier[data-etat="ouvert-apres-restauration"],
+.dossier[data-etat="ouvert-apres-retrait"],
+.dossier[data-etat="ouvert-apres-restauration"] {
+  --glyph-stroke: 1.35;
+  --glyph-stroke-color: var(--aca-text-secondary, #A8AEB6);
+  --glyph-fill: transparent;
+  --glyph-fill-opacity: 0;
+  --glyph-tab-fill: transparent;
+  --glyph-mark-opacity: 0;
+  --glyph-check-opacity: 0;
+  --glyph-notch-opacity: 0.5;
+}
+
+.continuum-dossier[data-etat="demande"] .continuum-dossier-state,
+.dossier[data-etat="demande"] .continuum-dossier-state,
+.continuum-dossier[data-etat="demande"] .dossier-state,
+.dossier[data-etat="demande"] .dossier-state {
+  color: var(--aca-state-autorisable-ink, var(--aca-accent, #D4896A));
+  font-weight: 600;
+}
+
+.continuum-dossier[data-etat="demande"] .continuum-action-primary,
+.dossier[data-etat="demande"] .continuum-action-primary {
+  background: var(--aca-state-autorisable-fill, var(--aca-accent, #D4896A));
+  border-color: var(--aca-state-autorisable-border, #D4896A55);
+  color: var(--aca-accent-on, #1A100C);
+}
+
+.continuum-dossier[data-etat="demande"] .continuum-action-primary:hover,
+.dossier[data-etat="demande"] .continuum-action-primary:hover {
+  background: var(--aca-accent-hover, #E09A7C);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .continuum-dossier-mark .glyph-plaque,
+  .continuum-dossier-mark .glyph-tab,
+  .continuum-dossier-mark .glyph-notch,
+  .continuum-dossier-mark .glyph-mark,
+  .continuum-dossier-mark .glyph-check,
+  .dossier-glyph .glyph-plaque,
+  .dossier-glyph .glyph-tab,
+  .dossier-glyph .glyph-notch,
+  .dossier-glyph .glyph-mark,
+  .dossier-glyph .glyph-check {
+    transition: none;
+  }
+}
+
+.continuum-dossier-mark,
+.dossier-glyph {
+  filter: drop-shadow(0 0 0 transparent);
+}
+.continuum-dossier[data-etat="demande"] .continuum-dossier-mark,
+.dossier[data-etat="demande"] .dossier-glyph {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--aca-accent, #D4896A) 45%, transparent));
+}
+.continuum-dossier[data-etat="demande"],
+.dossier[data-etat="demande"] {
+  outline: 1px solid color-mix(in srgb, var(--aca-accent, #D4896A) 55%, transparent);
+  outline-offset: 2px;
+}
+
+body.is-worktable #chat .resume-card,
+body[data-design="graphite"] #chat .resume-card,
+#chat .continuum-brief.resume-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+body.is-worktable #chat .resume-card :is(.resume-kicker, h2, .resume-next, .continuum-action),
+body[data-design="graphite"] #chat .resume-card :is(.resume-kicker, h2, .resume-next, .continuum-action),
+#chat .resume-card :is(.resume-kicker, h2, .resume-next, .continuum-action) {
+  grid-column: unset !important;
+  grid-row: unset !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+body.is-worktable #chat .resume-card h2,
+body[data-design="graphite"] #chat .resume-card h2,
+#chat .resume-card h2 {
+  display: block !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3 !important;
+  line-clamp: 3 !important;
+}
+body.is-worktable #chat .resume-card .is-recommended,
+body[data-design="graphite"] #chat .resume-card .is-recommended,
+#chat .resume-card .is-recommended {
+  align-self: flex-start !important;
+  justify-self: start !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  margin-top: 8px !important;
+}

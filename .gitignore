@@ -1,0 +1,70 @@
+# acaOS, local edition - community template
+
+# --- Secrets: never in a commit ---------------------------------------------
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# --- Backups: already archives, not code to version -------------------------
+.backups/
+
+# --- Operational data: state, not code --------------------------------------
+# Everything here is written by usage; the template ships it empty.
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/runs.json
+data/notifications.jsonl
+
+# --- Personal workbook and its timestamped backups -------------------------
+# (the research Excel workbook is a personal piece of user data; the template
+# ships none - paths.py says where to put it)
+acaBrain/**/*.xlsx
+acaBrain/**/*.tmp-export.xlsx
+
+# --- Dependencies, regenerable via requirements.txt / npm install -----------
+node_modules/
+desktop/node_modules/
+
+# --- Electron test outputs: captures and profiles, regenerated at every run
+desktop/.ui-review/
+
+# --- Packaging output (npm run make), regenerable ---------------------------
+desktop/out/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# --- Install bookkeeping: which core files the last apply installed ---------
+# (lib/acaos/layers.py), belongs to neither layer
+.acaos/
+
+# --- Locks and temporary files of the atomic foundation (lib/acaos/store.py) -
+*.lock
+*.tmp-*
+
+# --- OS / editor ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.obsidian/
+
+# --- Stray local copies of the vault (manual backups, never content) --------
+acaBrain/acabrain tempalte/
+
+# --- Windows shortcuts: never content to version ----------------------------
+*.lnk
+
+# --- Off-repo agent drafts and routine session logs -------------------------
+.tmp/
+
+# --- Embedded binaries (python, node, electron) -----------------------
+runtime/
+
+# --- Personal media dropped at the root: never content to version --------
+/*.png
+/*.jpg

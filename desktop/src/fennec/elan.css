@@ -1,0 +1,78 @@
+/* Élan: presentation for the existing chat and companion tools.
+   Runtime state, permissions, documents and provider routing retain their owners. */
+body[data-design="graphite"] {
+  --accent: var(--aca-accent);
+  --accent-hover: var(--aca-accent-hover);
+  --accent-ink: var(--aca-accent-ink);
+  --accent-soft: var(--aca-accent-soft);
+  --sidebar: var(--aca-rail-width);
+  --chat-serif: var(--aca-font-reflect);
+  --aca-mark-fill: var(--aca-bg-elevated);
+  --aca-mark-glyph: var(--aca-text-primary);
+  --aca-bg-brief: var(--aca-bg-elevated);
+  --aca-bg-explorer: var(--aca-bg-rail);
+}
+body[data-design="graphite"] :is(button,a,input,textarea,select,summary,[tabindex]):focus-visible { outline-color: var(--aca-focus); }
+body[data-design="graphite"] #bar { height: 52px; gap: 16px; padding-inline: 16px; }
+body[data-design="graphite"] #rail { padding: 20px 8px 12px; }
+body[data-design="graphite"] .rail-label { font: 400 11px/1.5 var(--aca-font-mono); letter-spacing: .07em; margin-inline: 10px; }
+body[data-design="graphite"] .rail-label::after { display: none; }
+body[data-design="graphite"] .tile { gap: 9px; padding: 10px; border-radius: 6px; font-size: 13px; }
+body[data-design="graphite"] .tile.is-active { background: var(--aca-bg-active); color: #F4AA91; box-shadow: none; }
+body[data-design="graphite"] .tile.is-active::before { display: none; }
+body[data-design="graphite"] #menu-toggle.brand .brand-word,
+body[data-design="graphite"] :is(.brand-word,.drawer-head .brand-word,.welcome-card .brand-word,.welcome-brand .brand-word) { font-family: var(--aca-font-ui) !important; letter-spacing: -.03em !important; }
+body[data-design="graphite"] .brand-word .brand-os { letter-spacing: -.03em; }
+body[data-design="graphite"] #chat { background: var(--aca-bg-canvas); }
+body[data-design="graphite"] #chat .chat-head { background: var(--aca-bg-canvas); padding: 16px 24px; }
+body[data-design="graphite"] #chat .chat-title { font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
+body[data-design="graphite"] #chat .chat-context { font: 400 12px/1.5 var(--aca-font-mono); color: var(--aca-text-secondary); letter-spacing: 0; }
+body[data-design="graphite"] #chat .chat-head-btn { border-radius: 6px; min-height: 36px; }
+body[data-design="graphite"] #chat .chat-column { gap: 28px; }
+body[data-design="graphite"] #chat .chat-empty h1 { font: 600 clamp(28px, 3vw, 38px)/1.15 var(--aca-font-ui); letter-spacing: -.04em; max-width: 24ch; }
+body[data-design="graphite"] #chat .chat-empty-sub { font-size: 15px; line-height: 1.6; }
+body[data-design="graphite"] #chat .resume-kicker,
+body[data-design="graphite"] #chat .message-author { font: 400 12px/1.5 var(--aca-font-mono); color: var(--aca-text-secondary); }
+body[data-design="graphite"] #chat .resume-kicker { color: var(--aca-accent); }
+body[data-design="graphite"] #chat .msg-user .bubble { background: var(--aca-bg-message-user); border-color: var(--aca-border-default); border-radius: 8px; }
+body[data-design="graphite"] #chat .msg-body { max-width: var(--aca-measure); font-size: var(--aca-text-body); line-height: var(--aca-leading-body); }
+body[data-design="graphite"] #chat .msg-body h3 { font: 600 var(--aca-text-title)/var(--aca-leading-title) var(--aca-font-ui); letter-spacing: -.02em; color: var(--aca-text-primary); }
+body[data-design="graphite"] #chat .msg-body h4 { font: 600 var(--aca-text-title-sm)/var(--aca-leading-title-sm) var(--aca-font-ui); letter-spacing: -.01em; color: var(--aca-text-primary); }
+body[data-design="graphite"] #chat .msg-body :is(h5,h6) { font: 600 var(--aca-text-body)/var(--aca-leading-body) var(--aca-font-ui); letter-spacing: 0; color: var(--aca-text-secondary); }
+body[data-design="graphite"] .markdown .md-table-wrap { max-width: 100%; overflow-x: auto; }
+body[data-design="graphite"] .markdown table { border-collapse: collapse; min-width: 100%; font-size: var(--aca-text-ui); line-height: var(--aca-leading-ui); }
+body[data-design="graphite"] .markdown :is(th,td) { padding: 6px 10px; border-bottom: 1px solid var(--aca-border-default); text-align: left; vertical-align: top; }
+body[data-design="graphite"] .markdown th { font-weight: 600; color: var(--aca-text-secondary); }
+body[data-design="graphite"] #chat .composer { border: 1px solid var(--aca-border-control); border-radius: 8px; background: var(--aca-bg-composer); box-shadow: none; }
+body[data-design="graphite"] #chat:not(.has-decision) .composer:focus-within { border-color: var(--aca-focus); box-shadow: 0 0 0 1px var(--aca-focus); }
+body[data-design="graphite"] #chat-input { font: 400 16px/1.6 var(--aca-font-ui); }
+body[data-design="graphite"] #chat-input::placeholder { color: var(--aca-text-secondary); opacity: 1; }
+body[data-design="graphite"] #chat .chat-send,
+body[data-design="graphite"] #chat .chat-stop { border-radius: 6px; width: 40px; height: 40px; }
+body[data-design="graphite"] #chat .chat-send.is-armed:not(:disabled),
+body[data-design="graphite"] #chat .permission-options .chat-chip.is-primary { background: var(--aca-accent); color: var(--aca-accent-ink); border-color: transparent; box-shadow: none; }
+body[data-design="graphite"] #chat .chat-send.is-armed:hover:not(:disabled) { background: var(--aca-accent-hover); }
+body[data-design="graphite"] #chat .chat-chip { border-radius: 6px; }
+body[data-design="graphite"] #chat .msg-permission { border-radius: 8px; background: var(--aca-bg-elevated); }
+body[data-design="graphite"] #chat .permission-options .chat-chip { min-height: 40px; }
+/* The existing decision state keeps the draft and stop action available. */
+body[data-design="graphite"] #chat.has-decision .composer { border: 0; background: transparent; box-shadow: none; }
+body[data-design="graphite"] #chat .agent-presence { color: var(--aca-text-secondary); }
+body[data-design="graphite"] #chat .chat-history-panel { background: var(--aca-bg-elevated); border-color: var(--aca-border-control); border-radius: 8px; }
+body[data-design="graphite"] .welcome-card { border-radius: 8px; }
+@media (max-width: 700px) {
+  body[data-design="graphite"] #bar { gap: 8px; padding-inline: 10px; }
+  body[data-design="graphite"] #chat .chat-head { padding: 12px; flex-wrap: wrap; }
+  body[data-design="graphite"] #chat .chat-head-actions { flex-wrap: wrap; }
+  body[data-design="graphite"] #chat .chat-empty h1 { font-size: 28px; }
+  body[data-design="graphite"] #chat .chat-send,
+  body[data-design="graphite"] #chat .chat-stop,
+  body[data-design="graphite"] #chat .chat-head-btn,
+  body[data-design="graphite"] #chat .chat-chip { min-height: 44px; }
+  body[data-design="graphite"] #chat .composer-pickers .agent-picker { max-width: 100%; }
+}
+body[data-design="graphite"] .welcome-card h1 { font: 600 28px/1.2 var(--aca-font-ui); letter-spacing: -.035em; }
+body[data-design="graphite"] :is(.welcome-go,.tour-actions .chat-chip.is-primary) { background: var(--aca-accent); color: var(--aca-accent-ink); border-color: transparent; border-radius: 6px; min-height: 44px; }
+body[data-design="graphite"] :is(.welcome-go,.tour-actions .chat-chip.is-primary):hover { background: var(--aca-accent-hover); }
+body[data-design="graphite"] .welcome-option:has(input:checked) { border-color: var(--aca-accent); }
+body[data-design="graphite"] .welcome-option input { accent-color: var(--aca-accent); }

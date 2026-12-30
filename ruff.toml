@@ -1,0 +1,17 @@
+# Lint run by CI on every push (W9). The default rule set catches what breaks
+# (syntax, undefined names, unused imports); complexity is capped at 20 so no
+# function grows past what one reading can hold.
+extend-exclude = [".venv", "desktop/node_modules"]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+extend-select = ["C901"]
+# Short names in comprehensions and a test lambda are style, not bugs.
+ignore = ["E741", "E731"]
+
+[lint.mccabe]
+max-complexity = 20
+
+[lint.per-file-ignores]
+# The optional memory layer loads .env and its path before importing.
+".claude/skills/memory/scripts/*.py" = ["E402"]

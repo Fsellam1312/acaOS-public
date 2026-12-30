@@ -1,0 +1,9 @@
+
+html, body { height: 100%; overflow: clip; }
+#shell { min-width: 0; overflow: clip; }
+#main, #rail { min-height: 0; overscroll-behavior: contain; }
+#rail { overflow-y: auto; }
+#rail > * { flex-shrink: 0; }
+#command-results { overscroll-behavior: contain; }
+.brand { padding: 0; border: 0; background: transparent; color: var(--fg); text-align: left; }
+@media (max-height: 850px) { .rail-note { display: none; } }
